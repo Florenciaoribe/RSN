@@ -1,0 +1,8 @@
+aws_region      = "us-east-1"
+project_name    = "examen-tofu"
+instance_type   = "t3.micro"  # Cambiar si el laboratorio solo permite t2.micro
+key_name        = "vockey"    # Par de claves existente en AWS Academy
+admin_cidr      = "198.51.100.10/32" # SUSTITUIR por tu IP publica real /32
+web_cidr        = "198.51.100.10/32" # SUSTITUIR por la IP desde la que abriras la web
+root_volume_gib = 12
+ami_id          = "" # Opcional: fijar AMI de Ubuntu 24.04 para reproducibilidad

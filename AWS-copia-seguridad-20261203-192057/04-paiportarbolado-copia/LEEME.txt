@@ -1,0 +1,18 @@
+CORRECCION DE LOGIN PARA 04-PAIPORTARBOLADO
+
+Causa del fallo anterior: el script intentaba CREATE TABLE usando paiporta_app,
+que no tiene privilegio CREATE por diseño. La tabla users YA EXISTE.
+
+Se quita el CREATE y se usa INSERT/UPDATE para corregir flor.
+El comando remoto ejecuta "set -eu" y falla realmente si falla PHP.
+No se cambia la interfaz, las EC2, los árboles ni las imágenes.
+
+Descomprime estos archivos SOBRE el proyecto 04 existente (sin borrar state).
+Ejecuta: tofu validate && tofu plan
+Debe sustituirse terraform_data.login_repair y el archivo local relacionado,
+NO instancias EC2.
+Después: tofu apply
+Busca: OK: usuario flor, password_verify correcto, hash de 60 caracteres.
+
+Login laboratorio: flor / 1234
+No usar esta contraseña fuera del laboratorio; HTTP no cifra datos.

@@ -1,0 +1,11 @@
+# No publicar estados, claves ni credenciales
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+*.pem
+*.key
+crash.log

@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.pem
+*.key
+*.env
+.env
+.env.*
+*.bak
+*.tfplan
+.aws/

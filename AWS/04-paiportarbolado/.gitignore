@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.paiporta-db-bootstrap.sh
+.paiporta-config.php
+
+.paiporta-seed-admin.sh

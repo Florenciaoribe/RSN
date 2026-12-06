@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+systemctl is-active --quiet mysql || { apt-get update -y; apt-get install -y mysql-server; systemctl enable --now mysql; }
+# MySQL debe escuchar en la IP privada, nunca en una IP publica.
+CONF=/etc/mysql/mysql.conf.d/mysqld.cnf
+if grep -qE '^[[:space:]]*bind-address[[:space:]]*=' "$CONF"; then
+  sed -i -E 's|^[[:space:]]*bind-address[[:space:]]*=.*|bind-address = ${backend_private_ip}|' "$CONF"
+else
+  printf '\nbind-address = ${backend_private_ip}\n' >> "$CONF"
+fi
+systemctl restart mysql
+mysql -u root <<'SQL'
+CREATE DATABASE IF NOT EXISTS `PaiportArbolado` CHARACTER SET utf8mb4;
+CREATE USER IF NOT EXISTS 'paiporta_app'@'${frontend_private_ip}' IDENTIFIED BY '${db_password}';
+ALTER USER 'paiporta_app'@'${frontend_private_ip}' IDENTIFIED BY '${db_password}';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `PaiportArbolado`.* TO 'paiporta_app'@'${frontend_private_ip}';
+SQL
+# El dump contiene DROP TABLE: importarlo solo cuando NO existe la tabla.
+if ! mysql -u root -Nse "SELECT 1 FROM information_schema.tables WHERE table_schema='PaiportArbolado' AND table_name='arboles'" | grep -q '^1$'; then
+  mysql -u root PaiportArbolado < /tmp/paiporta-bootstrap/schema.sql
+  echo 'Tabla arboles importada por primera vez.'
+else
+  echo 'Tabla arboles existente: importacion omitida para preservar datos.'
+fi
+mysql -u root <<'SQL'
+CREATE TABLE IF NOT EXISTS `PaiportArbolado`.`users` (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+SQL
+mysqladmin ping
