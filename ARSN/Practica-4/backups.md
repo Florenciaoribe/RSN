@@ -281,7 +281,7 @@ Version al crear el backup
 ```
 
 **La restauración se realizó correctamente**, ya que recuperamos el contenido que tenía el archivo antes de modificarlo.
-
+t
 
 ## 11. Limpieza de recursos
 

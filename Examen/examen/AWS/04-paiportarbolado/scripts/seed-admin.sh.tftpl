@@ -1,0 +1,48 @@
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Datos recibidos desde OpenTofu.
+export PAIPORTA_ADMIN_USERNAME="$(printf '%s' '${base64encode(web_username)}' | base64 --decode)"
+export PAIPORTA_WEB_PATH="$(printf '%s' '${base64encode(web_path)}' | base64 --decode)"
+export PAIPORTA_INITIAL_PASSWORD="$(printf '%s' '${initial_password_b64}' | base64 --decode)"
+
+# Crear usuario de la web.
+php /tmp/paiporta-bootstrap/create-admin.php
+
+# Comprobar que el login funciona.
+LOGIN_URL="http://127.0.0.1/$PAIPORTA_WEB_PATH/login.php"
+
+COOKIE_FILE="$(mktemp)"
+HEADER_FILE="$(mktemp)"
+
+trap 'rm -f "$COOKIE_FILE" "$HEADER_FILE"; unset PAIPORTA_INITIAL_PASSWORD' EXIT
+
+LOGIN_HTML="$(curl -fsS -c "$COOKIE_FILE" -b "$COOKIE_FILE" "$LOGIN_URL")"
+
+CSRF="$(printf '%s' "$LOGIN_HTML" |
+    grep -oE 'name="csrf" value="[a-f0-9]{64}"' |
+    head -1 |
+    cut -d '"' -f 4 || true)"
+
+if [[ -z "$CSRF" ]]; then
+    echo "ERROR: no se encontro el token CSRF."
+    exit 1
+fi
+
+STATUS="$(curl -sS -o /dev/null -D "$HEADER_FILE" \
+    -w '%%{http_code}' \
+    -c "$COOKIE_FILE" \
+    -b "$COOKIE_FILE" \
+    --data-urlencode "usuario=$PAIPORTA_ADMIN_USERNAME" \
+    --data-urlencode "password=$PAIPORTA_INITIAL_PASSWORD" \
+    --data-urlencode "csrf=$CSRF" \
+    "$LOGIN_URL")"
+
+if [[ "$STATUS" != "302" ]] ||
+   ! grep -qiE '^location: index\.php\r?$' "$HEADER_FILE"; then
+    echo "ERROR: el login no funciona (HTTP $STATUS)."
+    exit 1
+fi
+
+echo "OK: login correcto para $PAIPORTA_ADMIN_USERNAME."

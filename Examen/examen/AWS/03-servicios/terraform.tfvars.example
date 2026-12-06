@@ -1,0 +1,7 @@
+aws_region = "us-east-1"
+# Sustituir por la ruta ABSOLUTA existente en TU ordenador.
+# IMPORTANTE: en HCL no uses barras invertidas para (1):
+#   /home/foribe/Baixades/examen/AWS/labsuser(1).pem
+# En comandos Bash si escribiras: labsuser\(1\).pem
+ssh_private_key_path = "/home/foribe/Baixades/examen/AWS/labsuser(1).pem"
+ssh_user             = "ubuntu"

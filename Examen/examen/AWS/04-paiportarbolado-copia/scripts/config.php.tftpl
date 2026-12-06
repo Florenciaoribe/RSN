@@ -1,0 +1,17 @@
+<?php
+// Generado automaticamente por OpenTofu. No editar a mano.
+define('DB_HOST', '${db_host}');
+define('DB_USER', 'paiporta_app');
+define('DB_PASS', '${db_password}');
+define('DB_NAME', 'PaiportArbolado');
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+if ($conn->connect_error) {
+    error_log('PaiportaArbolado: fallo de conexion a MySQL');
+    http_response_code(503);
+    exit('Servicio temporalmente no disponible');
+}
+define('LOG_FILE', __DIR__ . '/logs/actions.log');
+function registerAction($action, $user) {
+    $logEntry = date('[Y-m-d H:i:s]') . " - " . $user . ": $action\n";
+    file_put_contents(LOG_FILE, $logEntry, FILE_APPEND | LOCK_EX);
+}

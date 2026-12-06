@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PAIPORTA_INITIAL_PASSWORD="$(printf '%s' '${initial_password_b64}' | base64 --decode)"
+php /tmp/paiporta-bootstrap/create-admin.php
+# Probar el mismo formulario de login que usa el navegador, desde la EC2.
+# Los resultados no muestran la contraseña.
+if ! command -v curl >/dev/null 2>&1; then
+  echo 'ERROR: curl no esta instalado para la comprobacion HTTP del login.' >&2
+  exit 1
+fi
+cookie_file="$(mktemp)"
+header_file="$(mktemp)"
+trap 'rm -f "$cookie_file" "$header_file"' EXIT
+login_url="http://127.0.0.1/paiportarbolado/login.php"
+login_html="$(curl -fsS -c "$cookie_file" -b "$cookie_file" "$login_url")"
+csrf="$(printf '%s' "$login_html" | grep -oE 'name="csrf" value="[a-f0-9]{64}"' | head -1 | cut -d '"' -f 4 || true)"
+if [ -z "$csrf" ]; then
+  echo 'ERROR: el login no entrega un token CSRF valido.' >&2
+  exit 1
+fi
+status="$(curl -sS -o /dev/null -D "$header_file" -w '%%{http_code}' -c "$cookie_file" -b "$cookie_file" \
+  --data-urlencode 'usuario=flor' \
+  --data-urlencode "password=$PAIPORTA_INITIAL_PASSWORD" \
+  --data-urlencode "csrf=$csrf" \
+  "$login_url")"
+if [ "$status" != 302 ] || ! grep -qiE '^location: index\.php\r?$' "$header_file"; then
+  echo "ERROR: el formulario HTTP no autentica a flor (codigo $status)." >&2
+  exit 1
+fi
+unset PAIPORTA_INITIAL_PASSWORD
+echo 'OK: el formulario web autentica a flor y redirige al listado.'
