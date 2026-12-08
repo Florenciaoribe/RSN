@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Configurador del proyecto PaiportArbolado para Proxmox, sin Python.
-# Solo escribe archivos locales; no modifica Proxmox ni el MikroTik.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 umask 077

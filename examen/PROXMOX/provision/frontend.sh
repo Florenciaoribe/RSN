@@ -10,8 +10,9 @@ FRONT_IP="${3:?IP del frontend}"
 }
 [[ "$WEB_DIR" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 1
 export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y apache2 php libapache2-mod-php php-mysql php-cli openssl
+apt_seguro -o APT::Update::Error-Mode=any update
+apt_seguro install -y apache2 php libapache2-mod-php php-mysql php-cli openssl
+
 systemctl enable --now apache2
 mkdir -p "/var/www/html/$WEB_DIR"
 tar -xzf /root/paiporta-app.tar.gz -C "/var/www/html/$WEB_DIR"
@@ -37,7 +38,6 @@ chmod 644 /etc/ssl/certs/paiporta-examen.crt
 
 cat > /etc/apache2/sites-available/paiporta-examen.conf <<EOF
 
-cat > /etc/apache2/sites-available/paiporta-examen.conf <<EOF
 <VirtualHost *:80>
     ServerName $SSL_NAME
     DocumentRoot /var/www/html/$WEB_DIR

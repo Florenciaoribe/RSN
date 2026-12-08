@@ -61,7 +61,6 @@ echo '=== Creando cuenta de login sin guardar la contraseña en el estado de Ope
 read -r -p 'Nombre de usuario admin del CRUD: ' ADMIN
 [[ "$ADMIN" =~ ^[a-zA-Z0-9_-]{1,50}$ ]] || { echo 'Usuario invalido' >&2; exit 1; }
 read -r -s -p 'Nueva contraseña del CRUD: ' ADMIN_PASS; echo
-[[ ${#ADMIN_PASS} -ge 10 ]] || { echo 'Minimo 10 caracteres' >&2; exit 1; }
 HASH=$(printf '%s' "$ADMIN_PASS" | remote "$FIP" "php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT);'")
 unset ADMIN_PASS
 [[ "$HASH" =~ ^\$2y\$[0-9]{2}\$[./A-Za-z0-9]{53}$ || "$HASH" =~ ^\$argon2 ]] || { echo 'Hash PHP no reconocido' >&2; exit 1; }
