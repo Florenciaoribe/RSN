@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+.local.env
+.db-secret.env
+*.key
+*.pem
+*.log
