@@ -40,11 +40,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
     <head>
     <meta charset="UTF-8">
-    <title>PaiportArbolado : Editar Árbol</title>
+    <title>PaiportArbolado : Editar Pájaro</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Editar Árbol</h1>
+    <h1>Editar Pájaro</h1>
     <form method="POST">
         <input type="hidden" name="id" value="<?= $arbol['id'] ?>">
 
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label>Ubicación:</label>
         <input type="text" name="ubicacion" value="<?= htmlspecialchars($arbol['ubicacion']) ?>" required><br>
 
-        <label>Fecha de Plantación:</label>
+        <label>Fecha de nacimiento:</label>
         <input type="date" name="fecha_plantacion" value="<?= $arbol['fecha_plantacion'] ?>" required><br>
 
         <label>Estado:</label>

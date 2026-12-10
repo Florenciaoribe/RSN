@@ -24,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 	<head>
 		<meta charset="UTF-8">
-		<title>PaiportArbolado: Añadir Árbol</title>
+		<title>PaiportArbolado: Añadir Pájaro</title>
 		<link rel="stylesheet" href="css/style.css">
 	</head>
 <body>
-	<h1>Añadir Nuevo Árbol</h1>
+	<h1>Añadir Nuevo Pájaro</h1>
 	<form method="POST">
 		<label>Especie:</label>
 		<input type="text" name="especie" required><br>
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		<label>Ubicación:</label>
 		<input type="text" name="ubicacion" required><br>
 
-		<label>Fecha de Plantación:</label>
+		<label>Fecha de nacimiento:</label>
 		<input type="date" name="fecha_plantacion" required><br>
 
 		<label>Usuario:</label>

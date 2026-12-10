@@ -2,7 +2,7 @@
 // Solo se ejecuta por CLI durante tofu apply.
 if (PHP_SAPI !== 'cli') { exit(1); }
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$webPath = base64_decode('cHJ1ZWJh', true);
+$webPath = base64_decode('Zmxvb3JpdGVq', true);
 if ($webPath === false || !preg_match('/^[a-zA-Z0-9][a-zA-Z0-9-]*$/', $webPath)) {
     exit(1);
 }

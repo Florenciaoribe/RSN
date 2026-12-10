@@ -21,8 +21,7 @@ resource "terraform_data" "frontend_services" {
 
   provisioner "remote-exec" {
     inline = [
-      "sudo bash /tmp/instalar-frontend.sh",
-      "rm -f /tmp/instalar-frontend.sh"
+"sudo bash /tmp/instalar-frontend.sh && rm -f /tmp/instalar-frontend.sh"
     ]
   }
 }

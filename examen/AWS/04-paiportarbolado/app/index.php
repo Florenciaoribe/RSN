@@ -10,12 +10,12 @@ $result = $conn->query($sql);
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title> PaiportArbolado : Árboles de Paiporta</title>
+    <title> PaiportArbolado : Pájaros de Paiporta</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Gestión de Árboles de Paiporta</h1>
-    <a href="crear.php"> Añadir nuevo árbol</a>
+    <h1>Gestión de Pájaros de Paiporta</h1>
+    <a href="crear.php"> Añadir nuevo Pájaro</a>
     <input type="text" id="buscar" placeholder="Buscar por especie o ubicación..." onkeyup="buscarArboles()">
 
     <table border="1">
@@ -23,7 +23,7 @@ $result = $conn->query($sql);
             <th>ID</th>
             <th>Especie</th>
             <th>Ubicación</th>
-            <th>Fecha Plantación</th>
+            <th>Fecha Nacimiento</th>
             <th>Estado</th>
             <th>Acciones</th>
         </tr>
